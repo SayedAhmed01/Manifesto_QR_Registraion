@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Present Visitors</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+
+    <div class="max-w-6xl mx-auto bg-white p-8 rounded-xl shadow-lg border border-gray-300">
+
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold flex items-center gap-3 text-gray-900">
+                <span>📋</span> Absent Visitors List
+            </h1>
+            <a href="{{ route('scan') }}"
+               class="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow-md transition">
+            Back To Dashboard
+            </a>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="min-w-full border border-gray-400 border-collapse rounded-lg">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="border border-gray-400 px-6 py-3 text-left text-sm font-semibold text-gray-700">SL No</th>
+                        <th class="border border-gray-400 px-6 py-3 text-left text-sm font-semibold text-gray-700">Full Name</th>
+                        <th class="border border-gray-400 px-6 py-3 text-left text-sm font-semibold text-gray-700">Phone Number</th>
+                        <th class="border border-gray-400 px-6 py-3 text-left text-sm font-semibold text-gray-700">Email</th>
+                         
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($absent as $index => $visitor)
+                        <tr class="hover:bg-green-50 transition">
+                            <td class="border border-gray-400 px-6 py-4 text-sm text-gray-800 font-medium">{{ $visitor->id  }}</td>
+                            <td class="border border-gray-400 px-6 py-4 text-sm text-gray-700">{{ $visitor->Full_Name }}</td>
+                            <td class="border border-gray-400 px-6 py-4 text-sm text-gray-700">{{ $visitor->Phone_Number }}</td>
+                            <td class="border border-gray-400 px-6 py-4 text-sm text-gray-700">{{ $visitor->Email }}</td>
+                           
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="border border-gray-400 px-6 py-6 text-center text-gray-500 italic">
+                                No Present Visitors Found
+                            </td>
+                        </tr>
+                    @endforelse
+                    
+                    
+                <!-- Pagination -->
+
+            </table>
+            <div class="mt-6">  {{ $absent->links() }}</div>
+                    
+                </tbody>
+                
+        </div>
+
+    </div>
+
+</body>
+</html>
